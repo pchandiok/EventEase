@@ -1,0 +1,45 @@
+﻿@inherits LayoutComponentBase
+@using EventEase.Services
+@inject UserSessionTracker SessionTracker
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+            <span>
+                User:
+                @SessionTracker.Session.UserName
+            </span>
+
+            <span>
+                Events Registered:
+                @SessionTracker.Session.RegisteredEvents
+            </span>
+
+            <span>
+                Current Page:
+                @SessionTracker.Session.CurrentPage
+            </span>
+            <span>
+                Attended:
+                @SessionTracker.Session.AttendedEvents
+            </span>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+@code
+{
+    protected override void OnInitialized()
+    {
+        SessionTracker.Login("Puneet", "pchandiok@example.com");
+    }
+}

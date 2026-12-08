@@ -1,0 +1,33 @@
+@page "/events"
+
+@using EventEase.Services
+@using EventEase.Models
+
+@inject EventService EventService
+@inject UserSessionTracker SessionTracker
+
+<h3>Upcoming Events</h3>
+
+@if (!EventService.Events.Any())
+{
+    <p>No events registered.</p>
+}
+else
+{
+    @foreach (var evt in EventService.Events)
+    {
+        <EventCard EventId="@evt.Id"
+                   EventName="@evt.EventName"
+                   EventDate="@evt.EventDate"
+                   Location="@evt.Location" />
+    }
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        // Optionally, you can perform any initialization logic here
+        // For example, you could load events from a database or API if needed
+        SessionTracker.SetCurrentPage("/events");
+    }
+}

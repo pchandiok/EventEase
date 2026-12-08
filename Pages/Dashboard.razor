@@ -1,0 +1,20 @@
+@page "/dashboard"
+@using EventEase.Services
+@inject EventService EventService
+
+<h3>Attendance Dashboard</h3>
+
+<p>
+    Total Events:
+    @EventService.Events.Count
+</p>
+
+<p>
+    Attended Events:
+    @EventService.Events.Count(e => e.IsAttending)
+</p>
+
+<p>
+    Pending Events:
+    @EventService.Events.Count(e => !e.IsAttending)
+</p>

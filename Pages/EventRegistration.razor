@@ -1,0 +1,75 @@
+@page "/registerevent"
+@using EventEase.Models
+@using EventEase.Services
+@inject UserSessionTracker SessionTracker
+
+@inject EventService EventService
+
+<h3>Register Event</h3>
+
+<EditForm Model="@newEvent" OnValidSubmit="RegisterEvent">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label>Event Name</label>
+        <InputText class="form-control"
+                   @bind-Value="newEvent.EventName" />
+        <ValidationMessage For="@(() => newEvent.EventName)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Date</label>
+        <InputDate class="form-control"
+                   @bind-Value="newEvent.EventDate" />
+        <ValidationMessage For="@(() => newEvent.EventDate)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Location</label>
+        <InputText class="form-control"
+                   @bind-Value="newEvent.Location" />
+        <ValidationMessage For="@(() => newEvent.Location)" />
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Register Event
+    </button>
+</EditForm>
+
+@code {
+
+    private Event newEvent = new();
+
+    private int nextId = 1;
+
+    private void ResetForm()
+    {
+        newEvent = new Event
+        {
+            EventDate = DateTime.Today
+        };
+    }
+
+    private void RegisterEvent()
+    {
+        EventService.AddEvent(new Event
+        {
+            Id = nextId++,
+            EventName = newEvent.EventName,
+            EventDate = newEvent.EventDate,
+            Location = newEvent.Location
+        });
+
+        SessionTracker.IncrementEventCount();
+
+        ResetForm();    
+    }
+
+    protected override void OnInitialized()
+    {
+        SessionTracker.SetCurrentPage("/registerevent");
+    }
+
+}

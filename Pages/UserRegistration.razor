@@ -1,0 +1,51 @@
+@page "/register"
+@using EventEase.Services
+@using EventEase.Models
+
+<EditForm Model="@user" OnValidSubmit="RegisterUser">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label>Name</label>
+        <InputText class="form-control"
+                   @bind-Value="user.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <InputText class="form-control"
+                   @bind-Value="user.Email" />
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Register
+    </button>
+</EditForm>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert alert-success mt-3">
+        @message
+    </div>
+}
+
+@code {
+
+    [Inject]
+    private UserSessionTracker SessionTracker { get; set; } = default!;
+
+    private User user = new();
+
+    private string message = "";
+
+    private void RegisterUser()
+    {
+        SessionTracker.Login(user.Name, user.Email);
+
+        message = $"Welcome {user.Name}!";
+
+        user = new User();
+    }
+}

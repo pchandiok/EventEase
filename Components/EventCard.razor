@@ -1,0 +1,37 @@
+@inject NavigationManager Navigation
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <h4>@EventName</h4>
+
+        <p>
+            <strong>Date:</strong>
+            @EventDate.ToString("dd MMM yyyy")
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            @Location
+        </p>
+
+        <button class="btn btn-success"
+                @onclick="ViewDetails">
+            View Details
+        </button>
+
+    </div>
+</div>
+
+@code {
+
+    [Parameter] public int EventId { get; set; }
+    [Parameter] public string EventName { get; set; } = "";
+    [Parameter] public DateTime EventDate { get; set; }
+    [Parameter] public string Location { get; set; } = "";
+
+    private void ViewDetails()
+    {
+        Navigation.NavigateTo($"/eventdetails/{EventId}");
+    }
+}
